@@ -1,33 +1,32 @@
-# Virtual Mouse Control Using Hand Gestures
+# Hand Gesture Volume Controller
 
 ## Project Overview
 
-Virtual Mouse Control is a Computer Vision project that allows users to control the computer mouse using hand gestures captured through a webcam. The system uses OpenCV and MediaPipe for real-time hand tracking and PyAutoGUI for mouse automation.
+Hand Gesture Volume Controller is a Computer Vision application that allows users to control the system volume using hand gestures captured through a webcam. The project uses OpenCV and MediaPipe for real-time hand tracking and Pycaw for controlling the system audio volume.
 
-The application eliminates the need for a physical mouse by translating hand movements and gestures into mouse actions such as cursor movement, left click, and right click.
+By measuring the distance between the thumb and index finger, the application adjusts the computer's volume level without requiring a keyboard or mouse.
 
 ---
 
 ## Problem Statement
 
-Develop a Virtual Mouse application using Python, OpenCV, and MediaPipe that allows users to control the computer cursor through real-time hand gestures captured by a webcam.
+Develop a Hand Gesture Volume Controller using Python, OpenCV, and MediaPipe that enables users to control the system volume through hand gestures detected by a webcam.
 
-The application should detect and track hand landmarks to perform mouse operations without using a physical mouse while ensuring smooth cursor movement, accurate tracking, and minimal latency.
+The system should track hand landmarks in real time, recognize specific gestures, and map them to volume levels while ensuring smooth and responsive performance.
 
 ---
 
 ## Features
 
 * Real-time webcam video capture
-* Hand detection and tracking using MediaPipe
-* Cursor movement using index finger tracking
-* Left-click gesture using thumb and index finger pinch
-* Right-click gesture using index and middle finger pinch
-* Cursor smoothing to reduce jitter
-* Virtual frame for controlled cursor movement
-* Hand landmark visualization
-* Gesture status display on screen
-* Easy application exit using keyboard key
+* Hand landmark detection using MediaPipe
+* Volume control using thumb and index finger distance
+* Visual volume bar display
+* Percentage volume indicator
+* Smooth gesture tracking
+* Real-time hand landmark visualization
+* User-friendly interface
+* Exit application using keyboard key
 
 ---
 
@@ -36,8 +35,9 @@ The application should detect and track hand landmarks to perform mouse operatio
 * Python
 * OpenCV
 * MediaPipe
-* PyAutoGUI
 * NumPy
+* Pycaw
+* Comtypes
 
 ---
 
@@ -45,34 +45,34 @@ The application should detect and track hand landmarks to perform mouse operatio
 
 Install the required libraries:
 
-```bash id="4q0f2n"
-pip install opencv-python mediapipe pyautogui numpy
+```bash
+pip install opencv-python mediapipe numpy pycaw comtypes
 ```
 
 ---
 
 ## Project Workflow
 
-1. Capture live video from webcam.
-2. Detect hand landmarks using MediaPipe Hands.
-3. Track the index fingertip position.
-4. Convert camera coordinates into screen coordinates.
-5. Move the mouse cursor accordingly.
-6. Detect pinch gestures for mouse clicks.
-7. Apply smoothing for stable cursor movement.
-8. Display landmarks and gesture information.
-9. Exit application by pressing the 'Q' key.
+1. Capture video from webcam.
+2. Detect hand using MediaPipe Hands.
+3. Identify thumb tip and index finger tip landmarks.
+4. Calculate the distance between the two fingers.
+5. Convert distance into volume range.
+6. Adjust system volume using Pycaw.
+7. Display volume percentage and volume bar.
+8. Continuously update volume based on hand movement.
+9. Exit application using the 'Q' key.
 
 ---
 
-## Hand Gesture Controls
+## Hand Gesture Control
 
-| Gesture                     | Action           |
-| --------------------------- | ---------------- |
-| Move Index Finger           | Move Cursor      |
-| Thumb + Index Finger Pinch  | Left Click       |
-| Index + Middle Finger Pinch | Right Click      |
-| Press Q                     | Exit Application |
+| Gesture                          | Action                   |
+| -------------------------------- | ------------------------ |
+| Thumb and Index Finger Close     | Low Volume               |
+| Thumb and Index Finger Far Apart | High Volume              |
+| Continuous Finger Movement       | Smooth Volume Adjustment |
+| Press Q                          | Exit Application         |
 
 ---
 
@@ -81,21 +81,21 @@ pip install opencv-python mediapipe pyautogui numpy
 ### Hardware
 
 * Webcam
-* Windows/Linux/Mac Computer
+* Windows Computer
 
 ### Software
 
-* Python 3.10 or above
-* VS Code or Jupyter Notebook
+* Python 3.10 or later
+* Visual Studio Code / Jupyter Notebook
 
 ---
 
 ## Project Structure
 
 ```text
-Virtual_Mouse/
+Hand_Gesture_Volume_Controller/
 │
-├── virtual_mouse.py
+├── volume_controller.py
 ├── README.md
 └── requirements.txt
 ```
@@ -104,57 +104,54 @@ Virtual_Mouse/
 
 ## Expected Output
 
-* Hand landmarks displayed on webcam feed.
-* Mouse cursor follows index finger movement.
-* Left click performed using thumb-index pinch.
-* Right click performed using index-middle pinch.
-* Smooth and responsive cursor control.
-* Real-time gesture recognition.
+* Hand landmarks displayed on screen.
+* Volume bar changes according to finger distance.
+* Real-time volume percentage display.
+* Smooth volume control without touching the keyboard.
+* Responsive gesture recognition.
 
 ---
 
 ## Learning Outcomes
 
-By completing this project, students will learn:
+After completing this project, students will learn:
 
-* OpenCV webcam handling
-* Real-time video processing
-* Computer Vision fundamentals
-* Hand landmark detection using MediaPipe
-* Coordinate mapping techniques
-* Mouse automation using Python
+* OpenCV video processing
+* MediaPipe hand tracking
+* Real-time computer vision
 * Human-Computer Interaction (HCI)
-* Gesture-based control systems
-
----
-
-## Future Enhancements
-
-* Double-click gesture
-* Drag and drop support
-* Scroll up and scroll down gestures
-* Volume control using hand gestures
-* Brightness control
-* Multi-hand tracking
-* Gesture customization
-* AI-based gesture recognition
+* Gesture recognition systems
+* Audio control using Python
+* Coordinate mapping techniques
+* Practical AI and Computer Vision applications
 
 ---
 
 ## Applications
 
-* Touchless computer interaction
-* Smart classrooms
+* Touchless system control
+* Smart home interfaces
 * Accessibility solutions
 * Interactive presentations
-* Gaming controls
+* Gesture-based computing
 * Human-Computer Interaction research
+
+---
+
+## Future Enhancements
+
+* Brightness control using gestures
+* Media player control (Play/Pause)
+* Multi-hand gesture support
+* Gesture-based application launcher
+* Voice assistant integration
+* AI-powered gesture customization
 
 ---
 
 ## Conclusion
 
-The Virtual Mouse Control System demonstrates how Computer Vision and Machine Learning techniques can be used to create touchless Human-Computer Interaction systems. By combining OpenCV, MediaPipe, and PyAutoGUI, users can control their computers naturally using hand gestures without requiring a physical mouse.
+The Hand Gesture Volume Controller demonstrates how Computer Vision can be used to create natural and touchless interaction systems. By combining OpenCV, MediaPipe, and Pycaw, users can control system volume efficiently through simple hand gestures, providing an intuitive and modern user experience.
 
 ---
 
