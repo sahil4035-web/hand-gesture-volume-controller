@@ -157,8 +157,8 @@ The Hand Gesture Volume Controller demonstrates how Computer Vision can be used 
 
 ## Author
 
-Siddhesh
+Sahil Sutar 
 
-Diploma in Electrical Engineering
+Diploma in ComputerEngineering
 
 AI & Machine Learning / Computer Vision Project
